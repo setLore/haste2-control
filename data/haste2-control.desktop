@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Haste 2 Control
+GenericName=Mouse Settings
+Comment=Configure the HyperX Pulsefire Haste 2 Wireless
+Exec=haste2-control
+Icon=haste2-control
+Categories=Settings;HardwareSettings;Qt;
+Keywords=mouse;hyperx;pulsefire;dpi;rgb;
+Terminal=false

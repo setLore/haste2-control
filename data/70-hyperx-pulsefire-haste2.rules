@@ -1,0 +1,2 @@
+# HyperX Pulsefire Haste 2 Wireless receiver: let the logged-in user talk to it without root.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="0f98", TAG+="uaccess"
