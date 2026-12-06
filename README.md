@@ -20,6 +20,18 @@ on the mouse after power-off and work on any computer, with nothing running in t
 Supported device: Pulsefire Haste 2 Wireless with its 2.4 GHz receiver (USB `03f0:0f98`). Other HyperX mice are
 untested and will not be detected.
 
+## Download
+
+Ready-made downloads are on the [Releases](../../releases) page:
+
+- **Linux, any distro:** `Haste2-Control-x86_64.AppImage` (one file) or `haste2-control-<version>-linux-x86_64.tar.gz`
+  (a folder). Install the udev rule from the release once, as shown in the release notes.
+- **Fedora:** `sudo dnf install ./haste2-control-<version>-1.fc45.x86_64.rpm` (includes the udev rule).
+- **Windows:** `haste2-control-windows-x64.zip`, see below.
+
+To make the Linux downloads yourself, run `packaging/build-appimage.sh` (needs podman) or build the RPM from
+`packaging/haste2-control.spec`.
+
 ## Windows
 
 Download `haste2-control-windows-x64.zip` from the [Releases](../../releases) page, unzip it anywhere and run
