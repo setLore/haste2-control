@@ -32,7 +32,7 @@ never stick.
 `20 05` must be sent before `32 01` / `36 01`, otherwise they are acked but ignored. NGENUITY's startup sequence is
 `40 01 00 00 ff`, `20 05`, `22 07`. haste2-control sends the same before writing.
 
-**Factory reset:** hold the scroll-wheel button and the DPI button for about 5 seconds. This restores 400/800/1600/3200 DPI
+**Factory reset:** hold the scroll-wheel button and the DPI button for about 5 seconds (the mouse also reports it to the host; NGENUITY calls it `FactoryResetNotification`). This restores 400/800/1600/3200 DPI
 (level 5 = 26000, switched off) and the rainbow LED effect.
 
 ## Commands
@@ -56,7 +56,8 @@ Example: `32 01 01 00 08 1f 02 07 00 ff 00 00 0f 00 00 00 ff 1f 00 ff ff 00 3f 0
 ### `36 01`: sensor
 
 `36 01 <profile> 00 <angle snap 0|1> 00 00 <lift> 01`, where `lift` is `00` = 1 mm and `02` = 2 mm (from NGENUITY captures).
-Bytes 5–6 are probably angle tune. Persistence with profile `01` is assumed but not verified.
+Bytes 5–6 are probably angle tune (NGENUITY's values: 0, 15, 30, 226 = −30, 246 = −10) and its enable flag; untested.
+Byte 8 is always `01`. Persistence with profile `01` is assumed but not verified. `36 02` → `37 02 …` (all zero so far).
 
 ### `42 02`: stored LED effect (verified)
 
@@ -71,7 +72,8 @@ Bytes 5–6 are probably angle tune. Persistence with profile `01` is assumed bu
 
 ### `44 01` / `44 02`: live LED colour (not stored)
 
-`44 01 01 00` then `44 02 00 00 R G B`. Answered by the receiver. NGENUITY streams this pair about 30 times a second to
+`44 01 01 00` then `44 02 00 00 R G B`. Answered by the receiver; each `44 02` gets `45 02 00 00 1a 00 9d 0e 01`, which has the
+battery reply's layout but a level byte of 00, so it is not a battery reading. NGENUITY streams this pair about 30 times a second to
 animate software effects. The LED returns to the stored effect shortly after the stream stops.
 
 ### Other commands
@@ -85,11 +87,18 @@ animate software effects. The LED returns to the stored effect shortly after the
 | `40 02` | `41 02 <b>` | Read brightness |
 | `20 05`, `20 02` | ACK | Settings of unknown meaning. `20 05` unlocks DPI/sensor writes. |
 | `20 03`, `20 04`, `42 03` | `21 03`, `21 04`, `43 03` | Reads with empty payloads |
+| `20 00`; `48`, `4a`, `4c`, `4e` (subs 00/01/03/04) | ACK + `01` | Unsupported |
+| `20 01`, `46 xx` | none | Never answered |
+
+`10 01` reports the receiver's VID/PIDs as `f0 03 99 01 …` and `98 0f …`.
+
+NGENUITY's full startup order: `10 01`, `52 01`, `52 01`, `50 02`, `40 01 00 00 ff`, `20 05`, `22 07`, `32 01 …`, `36 01 …`,
+then it streams `44` lighting frames.
 
 ## Notifications (mouse → host, report `FB`)
 
 | Frame | Meaning |
 |---|---|
 | `fb 08 <level> <raw dpi lo>` | DPI level changed (button, or echo of a `32 01` write) |
-| `fb 01 <buttons> 00 01` / `fb 01 <buttons>` | Button down / up (`01` left, `20` DPI button) |
+| `fb 01 <buttons> 00 01` / `fb 01 <buttons>` | Button down / up (`01` left, `20` DPI button). Type 1 = KeyPress in NGENUITY's notification enum |
 | `fb 0a` / `fb 0a 01` | Mouse going to sleep / woke up |
