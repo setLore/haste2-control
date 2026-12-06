@@ -77,7 +77,15 @@ int main(int argc, char **argv) {
     QCoreApplication app(argc, argv);
     const QStringList a = app.arguments().mid(1);
     if (a.isEmpty() || a[0] == "-h" || a[0] == "--help") return usage();
+    if (a[0] == "-v" || a[0] == "--version") return std::puts("haste2ctl " HASTE2_VERSION), 0;
     const QString cmd = a[0];
+    static const QStringList commands{"status", "battery", "listen", "dpi", "dpi-level", "dpi-colors", "active",
+                                      "poll", "angle-snap", "liftoff", "led", "apply"};
+    if (!commands.contains(cmd)) {
+        std::fprintf(stderr, "haste2ctl: unknown command '%s'\n\n", qPrintable(cmd));
+        usage();
+        return 2;
+    }
     auto arg = [&](int i) -> QString {
         if (i >= a.size()) die("missing argument for " + cmd);
         return a[i];

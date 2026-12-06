@@ -1,0 +1,13 @@
+#!/bin/sh
+# AppImage entry point: the GUI by default, the CLI with "ctl" (e.g. ./Haste2-Control.AppImage ctl status).
+HERE="$(dirname "$(readlink -f "$0")")"
+case "$(basename "${ARGV0:-$0}")" in
+    haste2ctl*) exec "$HERE/usr/bin/haste2ctl" "$@" ;;
+esac
+if [ "$1" = "ctl" ]; then
+    shift
+    exec "$HERE/usr/bin/haste2ctl" "$@"
+fi
+# Only the X11 platform plugin is bundled; it runs through XWayland on Wayland desktops.
+export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-xcb}"
+exec "$HERE/usr/bin/haste2-control" "$@"

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(haste2-control VERSION 1.0.0 LANGUAGES CXX
+project(haste2-control VERSION 1.0.1 LANGUAGES CXX
         DESCRIPTION "Configure the HyperX Pulsefire Haste 2 Wireless on Linux and Windows")
 
 set(CMAKE_CXX_STANDARD 20)

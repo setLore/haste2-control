@@ -138,7 +138,7 @@ void MainWindow::buildUi() {
     lay->addLayout(top);
 
     // DPI levels
-    auto *dpiBox = new QGroupBox(tr("DPI levels (the colour flashes on the LED when you press DPI)"));
+    auto *dpiBox = new QGroupBox(tr("DPI levels"));
     auto *g = new QGridLayout(dpiBox);
     const QStringList heads{tr("Active"), tr("On"), tr("DPI"), tr("Colour")};
     for (int c = 0; c < heads.size(); ++c) g->addWidget(new QLabel("<b>" + heads[c] + "</b>"), 0, c);
@@ -164,6 +164,10 @@ void MainWindow::buildUi() {
         connect(r.dpi, &QSpinBox::valueChanged, this, &MainWindow::markDirty);
         connect(r.color, &ColorButton::edited, this, &MainWindow::markDirty);
     }
+    auto *dpiHint = new QLabel(tr("The DPI button cycles through the levels that are on; the LED flashes the level's colour."));
+    dpiHint->setStyleSheet("color: palette(placeholder-text);");
+    dpiHint->setWordWrap(true);
+    g->addWidget(dpiHint, kLevels + 1, 0, 1, 5);
     g->setColumnStretch(4, 1);
     lay->addWidget(dpiBox);
 
